@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101827" />
+  <title>SmartCalc — Smart Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">∑</div><div><strong>SmartCalc</strong><span>SMART CALCULATOR</span></div></div>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" id="navCalculator"><span>▦</span> Calculator</button>
+      <button class="nav-item" id="navHistory"><span>◷</span> Calculation history</button>
+      <div class="sidebar-bottom">
+        <div class="status-dot"></div><span>All systems operational</span>
+        <div class="profile"><div class="avatar">KV</div><div><b>Student Demo</b><small>Sample workspace</small></div><span class="more">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">YOUR WORKSPACE / OVERVIEW</div><h1>Smart Calculator</h1><p>Fast, accurate calculations with a clear history.</p></div>
+        <div class="top-actions"><span class="demo-tag"><i></i> DEMO DATA</span><button class="icon-btn" title="Help" id="helpBtn">?</button></div>
+      </header>
+
+      <section class="stats">
+        <article class="stat-card"><div class="stat-icon purple">∑</div><div><span>Total calculations</span><strong id="totalCount">08</strong><small>Including sample activity</small></div></article>
+        <article class="stat-card"><div class="stat-icon blue">↗</div><div><span>Latest result</span><strong id="latestResult">1,250.50</strong><small>Most recent calculation</small></div></article>
+        <article class="stat-card"><div class="stat-icon green">%</div><div><span>Calculation types</span><strong>04</strong><small>Basic operations + percentage</small></div></article>
+      </section>
+
+      <section class="content-grid" id="calculatorView">
+        <article class="panel calculator-panel">
+          <div class="panel-heading"><div><h2>Calculator</h2><p>Enter an expression or use the keypad below.</p></div><span class="keyboard-hint">⌨ Keyboard supported</span></div>
+          <div class="calculator">
+            <div class="display">
+              <div class="display-label">EXPRESSION</div>
+              <div class="expression" id="expression">0</div>
+              <div class="result-line"><span>RESULT</span><strong id="displayResult">0</strong></div>
+            </div>
+            <div class="keypad">
+              <button class="key utility" data-action="clear">AC</button><button class="key utility" data-action="backspace">⌫</button><button class="key utility" data-value="%">%</button><button class="key operator" data-value="÷">÷</button>
+              <button class="key" data-value="7">7</button><button class="key" data-value="8">8</button><button class="key" data-value="9">9</button><button class="key operator" data-value="×">×</button>
+              <button class="key" data-value="4">4</button><button class="key" data-value="5">5</button><button class="key" data-value="6">6</button><button class="key operator" data-value="−">−</button>
+              <button class="key" data-value="1">1</button><button class="key" data-value="2">2</button><button class="key" data-value="3">3</button><button class="key operator" data-value="+">+</button>
+              <button class="key utility" data-action="sign">+/−</button><button class="key" data-value="0">0</button><button class="key" data-value=".">.</button><button class="key equals" data-action="equals">=</button>
+            </div>
+            <div class="calc-foot"><span><i class="tiny-dot"></i> Ready to calculate</span><button id="clearHistory" class="text-button">Clear history</button></div>
+          </div>
+        </article>
+
+        <article class="panel recent-panel">
+          <div class="panel-heading"><div><h2>Recent activity</h2><p>Your latest calculations at a glance.</p></div><button class="link-button" id="viewAll">View all →</button></div>
+          <div class="activity-list" id="recentList"></div>
+          <div class="activity-footer"><span>Showing recent activity</span><span class="live-label"><i></i> LOCAL SESSION</span></div>
+        </article>
+      </section>
+
+      <section class="panel history-panel hidden" id="historyView">
+        <div class="panel-heading"><div><h2>Calculation history</h2><p>Review the sample records and calculations made in this session.</p></div><button class="secondary-btn" id="backToCalc">← Back to calculator</button></div>
+        <div class="table-wrap"><table><thead><tr><th>EXPRESSION</th><th>TYPE</th><th>RESULT</th><th>DATE & TIME</th><th>STATUS</th></tr></thead><tbody id="historyRows"></tbody></table></div>
+        <div class="history-note">Sample records are preloaded for demonstration. New calculations are added locally in this browser session.</div>
+      </section>
+      <footer>© 2026 SmartCalc <span>•</span> Student demonstration project <span class="footer-right">Built for learning and evaluation</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
